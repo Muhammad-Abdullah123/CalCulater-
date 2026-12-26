@@ -2,157 +2,206 @@
 
 **Calculate Smarter. Work Faster.**
 
-CALCIFY is a modern, responsive, fully functional calculator web application built with **HTML5**, **CSS3**, and **Vanilla JavaScript (ES6+)** — no React, Vue, Angular, Bootstrap, or external calculator libraries. It features a neon-green glassmorphism design system, a safe recursive-descent math parser (zero `eval()` / `Function()`), real-time expression preview, full keyboard support, Web Audio tactile sound feedback, light/dark themes, clipboard copy, and persistent calculation history.
+CALCIFY is a responsive browser-based calculator built with **HTML5, CSS3, and Vanilla JavaScript**. It combines a premium obsidian-black interface, neon-green crystal-glass styling, accurate arithmetic, keyboard controls, and a persistent calculation history.
+
+The project is intentionally lightweight: the calculator interface and logic do not depend on a frontend framework or a third-party calculation library.
 
 ---
+
+## Project Status
+
+| Area | Status |
+|---|---|
+| Core arithmetic | Implemented |
+| Operator precedence and parentheses | Implemented |
+| Safe expression parser | Implemented — no `eval()` or `Function()` |
+| Live calculation preview | Implemented |
+| Keyboard support | Implemented |
+| Calculation history | Implemented with local storage |
+| Responsive layout | Designed for screens from 320px |
+| Light and dark themes | Implemented |
+| Automated parser tests | Test suite included |
+| Production build | Available through Vite |
+
+> The automated test and build commands are provided below. Run them in your local environment before describing a release as verified.
 
 ## Features
 
-- **Core & Compound Arithmetic**: Addition (`+`), subtraction (`−`), multiplication (`×`), division (`÷`), decimals, negative numbers (`+/−`), and contextual percentages (`%`).
-- **Standard Operator Precedence**: Correctly evaluates multi-step expressions (`10 + 5 × 2 = 20`) and supports parentheses.
-- **Safe Expression Parser**: Custom tokenizer and recursive-descent parser in `js/parser.js` — never uses JavaScript `eval()` or `Function()`.
-- **Floating-Point Precision Normalization**: Cleans IEEE-754 display artifacts (`0.1 + 0.2 = 0.3`, `0.3 − 0.1 = 0.2`).
-- **Real-Time Calculation Preview**: Updates the live result preview while typing any valid expression.
-- **Input Safeguards & Friendly Errors**: Prevents multiple decimals in one number, replaces consecutive operators cleanly, and displays friendly messages for division by zero or invalid expressions.
-- **Full Keyboard Support**: Supports digits, operators, decimal, Enter/`=`, Backspace, Escape, and `%` while preventing unwanted browser shortcuts.
-- **Persistent History Panel**: Saves completed calculations in `localStorage`. Click any entry to reuse its result, or clear all entries at once. Responsive side panel on desktop; smooth slide-up drawer on mobile.
-- **Copy to Clipboard**: One-click result copy with visual confirmation and fallback support.
-- **Light & Dark Themes**: Neon-green dark glassmorphism theme by default, plus a crisp high-contrast emerald light theme toggle persisted in `localStorage`.
-- **Tactile Sound Feedback**: Lightweight Web Audio API click tones with a persistent mute toggle (zero external audio files).
-- **Accessible & Reduced-Motion Ready**: Semantic HTML, ARIA live regions and labels, visible focus indicators, high contrast, and `prefers-reduced-motion` support.
-- **Responsive Down to 320px**: Fluid CSS Grid and Flexbox layout with zero horizontal scrolling on desktops, laptops, tablets, and small mobile phones.
+- **Arithmetic:** addition, subtraction, multiplication, division, decimals, negative values, and percentage calculations.
+- **Correct precedence:** evaluates expressions such as `10 + 5 × 2` as `20`, and supports parentheses.
+- **Safe calculation engine:** a custom tokenizer and recursive-descent parser; user input is never passed to JavaScript `eval()` or `Function()`.
+- **Live preview:** displays the calculated result as a valid expression is entered.
+- **Input handling:** supports clear, delete, decimal validation, operator replacement, and positive/negative toggling.
+- **Keyboard controls:** enter numbers and operators, calculate with Enter, delete with Backspace, and clear with Escape.
+- **Calculation history:** stores recent calculations in `localStorage`; select an entry to reuse its result.
+- **Copy result:** copy the displayed answer to the clipboard.
+- **Theme switcher:** choose between the default dark neon theme and a light emerald theme.
+- **Sound feedback:** optional synthesized button sounds using the Web Audio API.
+- **Accessible interaction:** semantic controls, descriptive labels, live display announcements, focus states, and reduced-motion support.
 
----
+## Design System
 
-## Color Palette (Dark Theme)
+The default theme uses an obsidian-black foundation with restrained neon-green accents and translucent glass surfaces.
 
-| Role | Hex |
+| Design role | Color |
 |---|---|
-| Background / Void | `#050706` |
-| Dark Surface | `#0C1410` |
-| Glass Base | `#17231B` |
-| Neon Green | `#39FF14` |
-| Soft Neon | `#A5FF80` |
-| Crystal White | `#D9FFE0` |
-| Border Green | `#263A2C` |
-| Operator | `#122B1A` |
-| Bright Accent | `#1CFF78` |
+| Background | `#050706` |
+| Dark surface | `#0C1410` |
+| Glass base | `#17231B` |
+| Neon green | `#39FF14` |
+| Soft neon | `#A5FF80` |
+| Crystal white | `#D9FFE0` |
+| Border green | `#263A2C` |
+| Operator surface | `#122B1A` |
+| Bright accent | `#1CFF78` |
 
-Typography uses **Outfit** for UI and headings paired with **JetBrains Mono** (`tabular-nums`) for crisp, right-aligned numerals.
+**Typography:** Outfit for interface text and JetBrains Mono for calculator values.
 
----
+## Technology Stack
 
-## Technologies Used
+- **HTML5** — semantic page structure
+- **CSS3** — custom properties, Grid, Flexbox, glassmorphism, responsive layouts, and motion effects
+- **Vanilla JavaScript (ES modules)** — calculator state, input handling, and UI interactions
+- **Vite** — local development server and production build
+- **Node.js test runner** — automated parser tests
+- **Web Audio API** — optional interface sound feedback
+- **localStorage** — saved theme, sound preference, and calculation history
 
-- **HTML5** — Semantic markup and accessible controls
-- **CSS3** — CSS custom properties, glassmorphism (`backdrop-filter`), Grid/Flexbox, responsive media queries, and compositor-only animations
-- **Vanilla JavaScript (ES6+)** — Modular parser, audio feedback, DOM controller, and `localStorage` persistence
-- **Web Audio API** — Synthesized tactile button feedback
-- **Google Fonts** — `Outfit` and `JetBrains Mono`
-
----
-
-## Screenshots
-
-| Desktop (Dark Neon Glass) | Desktop (Light Mode) | Mobile (390×844) |
-|---|---|---|
-| _Add screenshot here_ | _Add screenshot here_ | _Add screenshot here_ |
-
----
-
-## Project Folder Structure
+## Project Structure
 
 ```text
-calcify/
+CalCulater-/
 ├── index.html
+├── package.json
 ├── css/
 │   └── style.css
 ├── js/
-│   ├── parser.js        # Safe recursive-descent math parser & input helpers
-│   ├── parser.test.js   # Unit tests for arithmetic, precedence & edge cases
-│   ├── sound.js         # Web Audio tactile click feedback
-│   └── script.js        # DOM controller, keyboard events & history persistence
+│   ├── parser.js
+│   ├── parser.test.js
+│   ├── script.js
+│   └── sound.js
 ├── assets/
 │   └── icons/
 │       └── calcify-logo.svg
 └── README.md
 ```
 
----
-
 ## Getting Started
 
 ### Prerequisites
 
-- Any modern web browser (Chrome, Firefox, Edge, Safari)
-- Optional: **Node.js** (to run the included unit tests or local dev server)
+- Node.js **20.19.0 or newer**
+- npm
+- A modern browser
 
-### Run Locally
+### 1. Clone the repository
 
-1. Clone or download the project repository.
-2. Because the app uses ES modules (`<script type="module">`), serve it over HTTP rather than opening `file://`:
-   - Using Vite (if installed): `npm run dev`
-   - Or using Python: `python3 -m http.server 3000`
-   - Or using VS Code **Live Server** extension
-3. Open `http://localhost:3000` in your browser.
+```bash
+git clone https://github.com/Muhammad-Abdullah123/CalCulater-.git
+cd CalCulater-
+```
 
----
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL printed by Vite (the configured port is **3000**).
+
+## Available Scripts
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the local development server |
+| `npm run build` | Create the production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm test` | Run the calculator parser unit tests |
+| `npm run check` | Check JavaScript files for syntax errors |
 
 ## Keyboard Shortcuts
 
 | Key | Action |
 |---|---|
-| `0`–`9` | Enter digits |
+| `0–9` | Enter a number |
 | `+` | Addition |
 | `-` | Subtraction |
 | `*` | Multiplication |
 | `/` | Division |
 | `.` | Decimal point |
 | `%` | Percentage |
-| `Enter` / `=` | Calculate result |
-| `Backspace` | Delete last character / operator |
-| `Escape` | Clear all (or close history drawer on mobile) |
+| `Enter` or `=` | Calculate |
+| `Backspace` | Delete the last entry |
+| `Escape` | Clear the calculator |
 
----
+## Testing
 
-## Testing & Quality Assurance
-
-Run the automated unit test suite for the safe math parser and input sanitizers:
+Run the automated tests and syntax checks before submitting changes:
 
 ```bash
-node --test js/parser.test.js
+npm test
+npm run check
+npm run build
 ```
 
-### Verified Test Cases
+The parser test suite covers:
 
-| Expression | Expected | Result |
-|---|---|---|
-| `25 + 15` | `40` | Passed |
-| `100 − 35` | `65` | Passed |
-| `12 × 8` | `96` | Passed |
-| `144 ÷ 12` | `12` | Passed |
-| `10 ÷ 0` | Friendly error (`Cannot divide by zero`) | Passed |
-| `5.5 + 2.5` | `8` | Passed |
-| `0.1 + 0.2` | `0.3` | Passed |
-| `10 + 5 × 2` | `20` | Passed |
-| `200 + 10%` | `220` | Passed |
-| `10 × (−3)` | `−30` | Passed |
-| `5.5.2` (duplicate decimal) | `5.52` | Passed |
-| `10 +` then `×` (consecutive ops) | `10 ×` | Passed |
+- Basic arithmetic and operator precedence
+- Parentheses and negative values
+- Decimal precision
+- Percentage calculations
+- Division-by-zero and invalid-expression handling
+- Input helpers for digits, decimals, operators, deletion, and sign changes
+- Live preview and display formatting
 
-Additional checks performed:
-- Keyboard entry, `Backspace`, and `Escape` shortcuts
-- Long number auto-scaling and horizontal scroll containment
-- Zero horizontal overflow at `1440px`, `390px`, and `320px` viewports
-- Light and dark theme contrast parity
-- Calculation history creation, reuse, reload persistence, and clearing
+### Suggested manual QA
+
+- Try the calculator at desktop, tablet, and mobile widths, including 320px.
+- Test every keypad button and the supported keyboard shortcuts.
+- Refresh the page and confirm saved history and preferences behave as expected.
+- Check both themes and verify that the display remains readable.
+- Test clipboard behavior in a secure browser context (HTTPS or localhost).
+
+## Deployment
+
+This is a static frontend application and can be deployed to services such as **Vercel**, **Netlify**, or **GitHub Pages**.
+
+For Vercel or Netlify, use:
+
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
+- **Install command:** `npm install`
+
+No backend or environment variables are required for the calculator's core functionality.
+
+## Roadmap
+
+Potential future enhancements:
+
+- Scientific calculator mode
+- Memory functions (MC, MR, M+, M−)
+- Export calculation history
+- Additional keyboard-accessible scientific operations
+- More display and accessibility preferences
+
+## Contributing
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make a focused change.
+4. Run `npm test`, `npm run check`, and `npm run build`.
+5. Open a pull request with a clear summary and testing notes.
+
+## License
+
+No license file is currently included. Add a license before presenting the project as open source for reuse.
 
 ---
 
-## Future Improvements
-
-- Scientific mode toggle (trigonometry, powers, square root, logarithms)
-- Memory keys (`MC`, `MR`, `M+`, `M−`)
-- Keyboard-navigable parenthesis buttons on the keypad
-- Unit and currency conversion drawer
-- Export calculation history to CSV or text
+**Built as a frontend development project to demonstrate responsive UI engineering, accessible interactions, and safe JavaScript calculation logic.**
